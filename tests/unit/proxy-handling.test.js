@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
-const NamingValidator = require('../bin/naming-validator.mjs');
-const SchemaMigrator = require('../bin/migrate-schema.mjs');
+const NamingValidator = require('../../bin/naming-validator.mjs');
+const SchemaMigrator = require('../../bin/migrate-schema.mjs');
 
 describe('Proxy Contract Handling', () => {
   let validator;
@@ -264,7 +264,7 @@ describe('Proxy Contract Handling', () => {
         ensRoot: 'ens.dao.cns.eth',
       };
 
-      const { ENSNamingWizard } = require('../bin/ens-naming.mjs');
+      const { ENSNamingWizard } = require('../../src/core/ens-naming-toolkit.mjs');
       const wizard = new ENSNamingWizard();
       const suggestions = wizard.generateSubdomainSuggestions(answers);
 

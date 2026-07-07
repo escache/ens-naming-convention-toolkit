@@ -9,6 +9,7 @@
   },
   "bin": {
     "ens-metadata": "./bin/cli.mjs",
+    "ens-naming": "./bin/ens-naming.mjs",
     "ens-validator": "./bin/naming-validator.mjs",
     "ens-cache-browser": "./bin/cache-browser.mjs",
     "evmd": "./bin/evmd.js",
@@ -18,6 +19,7 @@
     "start": "node index.mjs",
     "metadata": "node bin/metadata-generator.mjs",
     "validate": "node bin/naming-validator.mjs",
+    "naming": "node bin/ens-naming.mjs",
     "validate:metadata": "node bin/contract-naming-cli.js validate --dir data/metadata --schema config/schema.json || exit 1",
     "validate:qa": "node bin/qa-report-generator.mjs --all",
     "validate:schema": "node bin/schema-validator.mjs --batch metadata/",
