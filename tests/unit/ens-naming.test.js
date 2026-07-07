@@ -1,10 +1,4 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import ENSNamingWizard from '../bin/ens-naming.mjs';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const { ENSNamingWizard } = require('../../src/core/ens-naming-toolkit.mjs');
 
 describe('ENS Naming CLI', () => {
   let wizard;

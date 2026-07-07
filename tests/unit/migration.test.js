@@ -1,10 +1,6 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import SchemaMigrator from '../bin/migrate-schema.mjs';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const fs = require('fs');
+const path = require('path');
+const SchemaMigrator = require('../../bin/migrate-schema.mjs');
 
 describe('Schema Migration', () => {
   let migrator;
@@ -14,7 +10,6 @@ describe('Schema Migration', () => {
     migrator = new SchemaMigrator();
     testFile = path.join(__dirname, 'fixtures', 'old-schema.json');
 
-    // Create test fixture
     const fixtureDir = path.dirname(testFile);
     if (!fs.existsSync(fixtureDir)) {
       fs.mkdirSync(fixtureDir, { recursive: true });
@@ -41,7 +36,6 @@ describe('Schema Migration', () => {
   });
 
   afterEach(() => {
-    // Clean up test files
     if (fs.existsSync(testFile)) {
       fs.unlinkSync(testFile);
     }
@@ -97,8 +91,6 @@ describe('Schema Migration', () => {
   });
 
   test('should handle in-place migration', () => {
-    const originalContent = fs.readFileSync(testFile, 'utf8');
-
     migrator.migrateFile(testFile, { dryRun: false, inPlace: true });
 
     const migratedContent = JSON.parse(fs.readFileSync(testFile, 'utf8'));
